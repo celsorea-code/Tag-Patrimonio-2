@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form — TAG Patrimônio REAQT</title>
+<style>
+  :root{
+    --azul:#2E75B6; --azul-leve:#D6E4F0; --azul-light:#E6F0FA;
+    --vermelho:#C0504D; --vermelho-leve:#FBE2E2;
+    --amarelo:#BF8F00; --amarelo-leve:#FFF2CC; --amarelo-txt:#7F6000;
+    --cinza:#333333; --cinza-leve:#595959;
+  }
+  *{box-sizing:border-box; margin:0; padding:0; font-family:"Segoe UI",Arial,sans-serif;}
+  body{background:#F2F2F2; padding:32px 16px; color:#222;}
+  .container{max-width:860px; margin:0 auto; background:#fff; border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,.08); padding:32px 36px;}
+  h1{font-size:24px; color:var(--cinza);}
+  .sub{color:#808080; margin:6px 0 24px; font-size:14px;}
+  .seletor{background:var(--cinza); color:#fff; text-align:center; font-weight:700; padding:10px; border-radius:6px 6px 0 0; letter-spacing:.5px; font-size:13px;}
+  .seletor-body{border:1px solid #D9D9D9; border-top:none; border-radius:0 0 6px 6px; padding:16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;}
+  .seletor-body label{font-weight:600; font-size:14px;}
+  .btn-tipo{border:2px solid var(--azul); background:var(--azul-light); color:var(--azul); padding:8px 22px; border-radius:20px; cursor:pointer; font-weight:600; font-size:14px; transition:.15s;}
+  .btn-tipo.ativo-adm{background:var(--azul); color:#fff;}
+  .btn-tipo.ativo-dem{background:var(--vermelho); border-color:var(--vermelho); color:#fff;}
+  section{margin-top:28px; border-radius:8px; overflow:hidden; border:1px solid #D9D9D9;}
+  .sec-title{color:#fff; text-align:center; font-weight:700; padding:10px; font-size:14px; letter-spacing:.4px;}
+  .adm .sec-title{background:var(--azul);}
+  .dem .sec-title{background:var(--vermelho);}
+  .cond .sec-title{background:var(--cinza-leve);}
+  .campos{padding:16px; display:grid; gap:12px;}
+  .adm .campos{background:var(--azul-leve);}
+  .dem .campos{background:var(--vermelho-leve);}
+  .cond .campos{background:var(--amarelo-leve);}
+  .campo{display:grid; grid-template-columns:220px 1fr; gap:12px; align-items:center;}
+  .campo label{font-weight:600; font-size:13px;}
+  .dem .campo label{color:var(--vermelho);}
+  .campo input[type=text], .campo input[type=number], .campo select{
+    width:100%; padding:8px 10px; border:1px solid #C9C9C9; border-radius:6px; font-size:13px; background:#fff;}
+  .checks{display:flex; gap:18px; flex-wrap:wrap; font-size:13px;}
+  .checks label{font-weight:500; display:flex; gap:6px; align-items:center; color:#333;}
+  .checks input{width:16px; height:16px; accent-color:var(--azul);}
+  .dem .checks input{accent-color:var(--vermelho);}
+  .grupo-item{border:1px dashed #C9A227; border-radius:8px; padding:14px; margin-top:6px; background:#FFFDF5;}
+  .grupo-item h4{font-size:13px; color:var(--amarelo-txt); margin-bottom:10px;}
+  .cond-label{background:var(--amarelo); color:#fff; font-weight:700; font-size:12px; padding:6px 12px;}
+  .nota{font-size:12px; color:var(--amarelo-txt); font-style:italic; margin-top:10px;}
+  .nota-dem{font-size:12px; color:var(--vermelho); font-style:italic; font-weight:600; margin:12px 0 6px;}
+  .item-extra{border-top:1px dashed var(--vermelho); margin-top:12px; padding-top:12px;}
+  .item-extra h4{font-size:13px; color:var(--vermelho); margin-bottom:10px;}
+  .btn-add{margin-top:10px; border:1.5px dashed var(--vermelho); color:var(--vermelho); background:#fff; padding:7px 16px; border-radius:16px; cursor:pointer; font-size:13px; font-weight:600;}
+  .btn-add:hover{background:var(--vermelho-leve);}
+  .legenda{margin-top:26px; font-size:12px; color:var(--cinza-leve); text-align:center;}
+  .hidden{display:none;}
+  .acoes{margin-top:28px; text-align:center;}
+  .btn-submit{background:var(--azul); color:#fff; border:none; padding:12px 44px; border-radius:24px; font-size:15px; font-weight:700; cursor:pointer;}
+  .btn-submit:hover{opacity:.9;}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Form Notion — TAG Patrimônio (REAQT)</h1>
+  <p class="sub">Cadastro e rastreio de patrimônio em Admissão e Demissão</p>
+
+  <!-- Seletor -->
+  <div class="seletor">CAMPO INICIAL — SELETOR DO TIPO DE MOVIMENTAÇÃO</div>
+  <div class="seletor-body">
+    <label>Tipo de Movimentação:</label>
+    <button type="button" class="btn-tipo" id="btnAdm" onclick="escolher('adm')">Admissão</button>
+    <button type="button" class="btn-tipo" id="btnDem" onclick="escolher('dem')">Demissão</button>
+  </div>
+
+  <!-- ADMISSÃO -->
+  <section class="adm hidden" id="secAdm">
+    <div class="sec-title">OPÇÃO 1 — ADMISSÃO</div>
+    <div class="campos">
+      <div class="campo"><label>Colaborador *</label><input type="text" placeholder="Nome completo"></div>
+      <div class="campo"><label>CPF *</label><input type="text" placeholder="000.000.000-00"></div>
+      <div class="campo"><label>Telefone *</label><input type="text" placeholder="(DDD) XXXXX-XXXX"></div>
+      <div class="campo"><label>Departamento *</label>
+        <select><option value="">Selecionar…</option><option>Supply Chain</option><option>Financeiro</option><option>Gente e Cultura</option><option>Operações</option><option>Engenharia e Projetos</option><option>Comercial</option><option>MoMa</option><option>TechHub</option><option>Diretoria</option></select>
+      </div>
+      <div class="campo"><label>Cargo *</label><input type="text" placeholder="Cargo do colaborador"></div>
+      <div class="campo"><label>Item *</label>
+        <select id="itemAdm" onchange="toggleIMEI()">
+          <option value="">Selecionar…</option><option>Celular</option><option>Monitor</option><option>Notebook</option><option>Outros</option>
+        </select>
+      </div>
+      <div class="campo"><label>Marca *</label><input type="text"></div>
+      <div class="campo"><label>Modelo *</label><input type="text"></div>
+      <div class="campo"><label>Patrimônio nº *</label><input type="text" placeholder="Número da tag do patrimônio"></div>
+      <div class="campo"><label>Valor (R$) *</label><input type="number" step="0.01" min="0" placeholder="0,00"></div>
+      <div class="campo"><label>Qtd *</label><input type="number" min="1" placeholder="1"></div>
+      <div class="campo"><label>Termo Assinado *</label>
+        <div class="checks"><label><input type="checkbox" name="termo"> Sim</label><label><input type="checkbox" name="termo"> Não</label></div>
+      </div>
+
+      <!-- Condicional Celular -->
+      <div id="blocoIMEI" class="hidden">
+        <div class="cond-label" style="border-radius:6px 6px 0 0;">Se Item = Celular — campos habilitados:</div>
+        <div class="grupo-item" style="border-radius:0 0 8px 8px;">
+          <div class="campo"><label>IMEI 1 *</label><input type="text"></div>
+          <div class="campo" style="margin-top:10px;"><label>IMEI 2 *</label><input type="text"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMISSÃO -->
+  <section class="dem hidden" id="secDem">
+    <div class="sec-title">OPÇÃO 2 — DEMISSÃO</div>
+    <div class="campos">
+      <div class="campo"><label>Colaborador *</label><input type="text" placeholder="Nome completo"></div>
+      <div class="campo"><label>CPF *</label><input type="text" placeholder="000.000.000-00"></div>
+      <div class="campo"><label>Departamento *</label>
+        <select><option value="">Selecionar…</option><option>Supply Chain</option><option>Financeiro</option><option>Gente e Cultura</option><option>Operações</option><option>Engenharia e Projetos</option><option>Comercial</option><option>MoMa</option><option>TechHub</option><option>Diretoria</option></select>
+      </div>
+      <div class="campo"><label>Cargo *</label><input type="text" placeholder="Cargo do colaborador"></div>
+      <div class="campo"><label>Marca *</label><input type="text"></div>
+      <div class="campo"><label>Patrimônio nº *</label><input type="text" placeholder="Número do patrimônio devolvido"></div>
+      <div class="campo"><label>Modelo *</label><input type="text"></div>
+      <div class="campo"><label>Item a ser devolvido *</label>
+        <div class="checks">
+          <label><input type="checkbox"> Celular</label>
+          <label><input type="checkbox"> Monitor</label>
+          <label><input type="checkbox"> Notebook</label>
+          <label><input type="checkbox"> Outros</label>
+        </div>
+      </div>
+
+      <div class="nota-dem">Se mais de 1 item for devolvido, habilitar as linhas abaixo (uma por item adicional):</div>
+      <div id="extras"></div>
+      <button type="button" class="btn-add" onclick="addItem()">+ Adicionar item</button>
+    </div>
+  </section>
+
+  <div class="acoes hidden" id="acoes">
+    <button type="button" class="btn-submit" onclick="alert('Formulário registrado! (demonstração)')">Enviar</button>
+  </div>
+
+  <p class="legenda">Legenda de cores: azul = Admissão &nbsp;|&nbsp; amarelo = campos condicionais por item &nbsp;|&nbsp; vermelho = Demissão (devolução e liberação de equipamentos)</p>
+</div>
+
+<script>
+let tipo = null;
+function escolher(t){
+  tipo = t;
+  document.getElementById('secAdm').classList.toggle('hidden', t!=='adm');
+  document.getElementById('secDem').classList.toggle('hidden', t!=='dem');
+  document.getElementById('acoes').classList.remove('hidden');
+  document.getElementById('btnAdm').className = 'btn-tipo' + (t==='adm' ? ' ativo-adm' : '');
+  document.getElementById('btnDem').className = 'btn-tipo' + (t==='dem' ? ' ativo-dem' : '');
+}
+function toggleIMEI(){
+  const v = document.getElementById('itemAdm').value;
+  document.getElementById('blocoIMEI').classList.toggle('hidden', v!=='Celular');
+}
+let extraCount = 1;
+function addItem(){
+  if(extraCount >= 4) return;
+  extraCount++;
+  const div = document.createElement('div');
+  div.className = 'item-extra';
+  div.innerHTML = `<h4>Item adicional ${extraCount}</h4>
+    <div class="campo"><label>Item *</label>
+      <div class="checks">
+        <label><input type="checkbox"> Celular</label>
+        <label><input type="checkbox"> Monitor</label>
+        <label><input type="checkbox"> Notebook</label>
+        <label><input type="checkbox"> Outros</label>
+      </div></div>
+    <div class="campo" style="margin-top:10px;"><label>Marca *</label><input type="text"></div>
+    <div class="campo" style="margin-top:10px;"><label>Patrimônio nº *</label><input type="text"></div>
+    <div class="campo" style="margin-top:10px;"><label>Modelo *</label><input type="text"></div>`;
+  document.getElementById('extras').appendChild(div);
+}
+</script>
+</body>
+</html>
